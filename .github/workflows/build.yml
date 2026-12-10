@@ -9,7 +9,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q "GameTranslator (1).zip" -d src
+        with:
+          fetch-depth: 0
+      - run: |
+          Z=$(git -c core.quotepath=off log --name-only --pretty=format: --diff-filter=AM -- '*.zip' | grep -m1 '\.zip$')
+          echo "Dung file: $Z"
+          unzip -q "$Z" -d src
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
